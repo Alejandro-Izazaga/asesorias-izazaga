@@ -708,7 +708,7 @@ function iniciarTestimonios() {
    tipo "imagen": al tocar la imagen (o el botón principal) abre WhatsApp con "msg" (o el enlace "url" si no hay msg).
    "extra": botones secundarios opcionales. "hasta" (AAAA-MM-DD): la oculta sola después de esa fecha.
    tipo "pronto": aviso de "Próximamente" sin imagen (disponible para futuros cursos). */
-const ROTACION_MS = 7000;
+const ROTACION_MS = 3000;
 const CONVOCATORIAS = [
   { tipo: "imagen", img: "tmf-2027.jpg", ancho: 1000, alto: 559,
     alt: "Torneo Mexicano de Física 2027, edición Querétaro. Entrenamiento grupal: 1,525 pesos por persona, 12 sesiones de 90 minutos, 18 horas en línea.",
@@ -716,10 +716,10 @@ const CONVOCATORIAS = [
     titulo: "Entrenamiento TMF 2027", texto: "$1,525 MXN por persona · 12 sesiones de 90 min · en línea",
     boton: "Quiero inscribirme",
     extra: [{ t: "Ver convocatoria ↗", url: "https://www.instagram.com/p/Df3iUNfI_AS/" }, { t: "Formulario de registro ↗", url: "https://docs.google.com/forms/d/e/1FAIpQLSffKmkZBbn3Yb8KyYlwYWjYm2aQoHJyb8O2GpdOj7z_m6lzBg/viewform" }] },
-  { tipo: "imagen", img: "geometria-trigonometria.jpg", ancho: 1024, alto: 572,
-    alt: "Geometría y Trigonometría. Curso grupal en línea de 26 sesiones, inicia el 8 de diciembre.",
-    msg: "Hola Izazaga, me gustaría inscribirme al curso grupal de Geometría y Trigonometría (26 sesiones, inicia el 8 de diciembre). ¿Me das informes?",
-    titulo: "Geometría y Trigonometría", texto: "Curso grupal en línea · 26 sesiones · inicia el 8 de diciembre",
+  { tipo: "imagen", img: "fisica3-ets.jpg", ancho: 1316, alto: 736,
+    alt: "Curso de Física III, preparación para ETS. Curso grupal, empezamos el 21 de diciembre. Clases de 90 minutos, 100% en línea. Incluye simbología de física, formularios completos y exámenes simulacro.",
+    msg: "Hola Izazaga, me gustaría inscribirme al curso grupal de Física III (preparación para ETS) que empieza el 21 de diciembre. ¿Me das informes?",
+    titulo: "Curso grupal de Física III · ETS", texto: "Empezamos el 21 de diciembre · clases de 90 min · 100% en línea",
     boton: "Quiero inscribirme" }
 ];
 
