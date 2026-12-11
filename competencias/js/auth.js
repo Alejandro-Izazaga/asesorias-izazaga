@@ -1,4 +1,5 @@
-import { auth, googleProvider, db } from "./firebase-init.js";
+import { auth, db } from "./firebase-init.js";
+import { googleProvider } from "./firebase-init.js";
 import {
   signInWithPopup,
   signOut,
@@ -8,11 +9,12 @@ import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 
 const vistaLogin = document.getElementById("vista-login");
 const vistaRegistro = document.getElementById("vista-registro");
+const vistaPerfil = document.getElementById("vista-perfil");
 const vistaApp = document.getElementById("vista-app");
 const apodoActualEl = document.getElementById("apodo-actual");
 
 function mostrarSolo(el) {
-  [vistaLogin, vistaRegistro, vistaApp].forEach(v => v.classList.add("oculto"));
+  [vistaLogin, vistaRegistro, vistaPerfil, vistaApp].forEach(v => v.classList.add("oculto"));
   el.classList.remove("oculto");
 }
 
@@ -35,13 +37,20 @@ onAuthStateChanged(auth, async (user) => {
 
   const perfilSnap = await getDoc(doc(db, "users", user.uid));
 
-  if (perfilSnap.exists()) {
-    apodoActualEl.textContent = "@" + perfilSnap.data().apodo;
-    mostrarSolo(vistaApp);
-  } else {
+  if (!perfilSnap.exists()) {
     mostrarSolo(vistaRegistro);
+    return;
   }
+
+  const privadoSnap = await getDoc(doc(db, "userPrivate", user.uid));
+
+  if (!privadoSnap.exists()) {
+    mostrarSolo(vistaPerfil);
+    return;
+  }
+
+  apodoActualEl.textContent = "@" + perfilSnap.data().apodo;
+  mostrarSolo(vistaApp);
 });
 
-// username.js reutiliza este export para saber el uid actual al registrar el @apodo
 export { auth };
