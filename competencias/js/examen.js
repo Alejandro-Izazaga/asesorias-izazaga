@@ -44,7 +44,14 @@ let indiceActual = 0;
 let aciertos = 0;
 
 if (btnEmpezar) {
-  btnEmpezar.addEventListener("click", iniciarExamen);
+  btnEmpezar.addEventListener("click", () => {
+    try {
+      iniciarExamen();
+    } catch (err) {
+      console.error("Error al iniciar el examen:", err);
+      if (window.mostrarErrorGlobal) window.mostrarErrorGlobal("Examen (iniciar): " + err.message);
+    }
+  });
 }
 
 onAuthStateChanged(auth, async (user) => {
@@ -76,41 +83,51 @@ function iniciarExamen() {
 }
 
 function mostrarPregunta() {
-  const pregunta = preguntasDelIntento[indiceActual];
-  progresoEl.textContent = `Pregunta ${indiceActual + 1} de ${preguntasDelIntento.length} · ${pregunta.materia}`;
-  enunciadoEl.textContent = pregunta.enunciado;
-  opcionesEl.innerHTML = "";
+  try {
+    const pregunta = preguntasDelIntento[indiceActual];
+    progresoEl.textContent = `Pregunta ${indiceActual + 1} de ${preguntasDelIntento.length} · ${pregunta.materia}`;
+    enunciadoEl.textContent = pregunta.enunciado;
+    opcionesEl.innerHTML = "";
 
-  pregunta.opciones.forEach((texto, i) => {
-    const btn = document.createElement("button");
-    btn.className = "opcion-btn";
-    btn.textContent = texto;
-    btn.addEventListener("click", () => responder(i));
-    opcionesEl.appendChild(btn);
-  });
+    pregunta.opciones.forEach((texto, i) => {
+      const btn = document.createElement("button");
+      btn.className = "opcion-btn";
+      btn.textContent = texto;
+      btn.addEventListener("click", () => responder(i));
+      opcionesEl.appendChild(btn);
+    });
+  } catch (err) {
+    console.error("Error al mostrar la pregunta:", err);
+    if (window.mostrarErrorGlobal) window.mostrarErrorGlobal("Examen (pregunta): " + err.message);
+  }
 }
 
 function responder(indiceElegido) {
-  const pregunta = preguntasDelIntento[indiceActual];
-  const botones = opcionesEl.querySelectorAll(".opcion-btn");
-  botones.forEach((b) => (b.disabled = true));
+  try {
+    const pregunta = preguntasDelIntento[indiceActual];
+    const botones = opcionesEl.querySelectorAll(".opcion-btn");
+    botones.forEach((b) => (b.disabled = true));
 
-  if (indiceElegido === pregunta.correcta) {
-    aciertos++;
-    botones[indiceElegido].classList.add("correcta");
-  } else {
-    botones[indiceElegido].classList.add("incorrecta");
-    botones[pregunta.correcta].classList.add("correcta");
-  }
-
-  setTimeout(() => {
-    indiceActual++;
-    if (indiceActual < preguntasDelIntento.length) {
-      mostrarPregunta();
+    if (indiceElegido === pregunta.correcta) {
+      aciertos++;
+      botones[indiceElegido].classList.add("correcta");
     } else {
-      finalizarExamen();
+      botones[indiceElegido].classList.add("incorrecta");
+      botones[pregunta.correcta].classList.add("correcta");
     }
-  }, 900);
+
+    setTimeout(() => {
+      indiceActual++;
+      if (indiceActual < preguntasDelIntento.length) {
+        mostrarPregunta();
+      } else {
+        finalizarExamen();
+      }
+    }, 900);
+  } catch (err) {
+    console.error("Error al responder:", err);
+    if (window.mostrarErrorGlobal) window.mostrarErrorGlobal("Examen (responder): " + err.message);
+  }
 }
 
 function hoyMexico(offsetDias = 0) {
@@ -227,6 +244,7 @@ async function finalizarExamen() {
     statRachaEl.textContent = nuevaRacha;
   } catch (err) {
     console.error("No se pudo guardar el resultado del examen:", err);
+    if (window.mostrarErrorGlobal) window.mostrarErrorGlobal("Examen (guardar resultado): " + err.message);
   }
 
   resultadoTextoEl.textContent =
@@ -236,4 +254,4 @@ async function finalizarExamen() {
   panelResultado.classList.remove("oculto");
   btnEmpezar.classList.remove("oculto");
   btnEmpezar.textContent = "Practicar de nuevo";
-   }
+}
