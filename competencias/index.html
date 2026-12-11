@@ -34,7 +34,33 @@
       <button id="btn-confirmar-apodo" class="btn-primario" disabled>Confirmar @apodo</button>
     </section>
 
-    <!-- Estado: autenticado CON @apodo -->
+    <!-- Estado: con @apodo pero SIN datos de perfil -->
+    <section id="vista-perfil" class="panel oculto">
+      <h2>Un par de datos más</h2>
+      <p class="ayuda">Esta información es privada: no aparece en tu perfil público, solo se usa con fines estadísticos.</p>
+
+      <label for="input-edad">Edad</label>
+      <input id="input-edad" type="number" min="5" max="99" placeholder="Tu edad">
+
+      <label for="select-nivel">Nivel académico (opcional)</label>
+      <select id="select-nivel">
+        <option value="">Prefiero no decir</option>
+        <option value="secundaria">Secundaria</option>
+        <option value="preparatoria">Preparatoria / Bachillerato</option>
+        <option value="universidad">Universidad</option>
+        <option value="otro">Otro</option>
+      </select>
+
+      <label class="campo-check">
+        <input type="checkbox" id="check-consentimiento">
+        <span>Acepto que mi edad y nivel académico se usen con fines estadísticos.</span>
+      </label>
+
+      <p id="estado-perfil" class="estado-apodo"></p>
+      <button id="btn-guardar-perfil" class="btn-primario" disabled>Guardar y continuar</button>
+    </section>
+
+    <!-- Estado: todo listo -->
     <section id="vista-app" class="panel oculto">
       <p>Sesión iniciada como <strong id="apodo-actual"></strong>.</p>
       <p class="placeholder-etapa">Aquí vivirán el perfil público, las medallas y el motor de matemáticas (etapas 4 y 5).</p>
@@ -46,5 +72,6 @@
   <script type="module" src="js/firebase-init.js"></script>
   <script type="module" src="js/auth.js"></script>
   <script type="module" src="js/username.js"></script>
+  <script type="module" src="js/perfil.js"></script>
 </body>
-    </html>
+</html>
