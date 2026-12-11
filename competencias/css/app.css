@@ -139,6 +139,16 @@ input[type="date"] { color-scheme: dark; }
 }
 .divisor span { padding: 0 0.75rem; }
 
+.medidor-contrasena {
+  font-size: 0.8rem;
+  margin: 0.35rem 0 0;
+  font-weight: 600;
+}
+.medidor-contrasena.nivel-debil { color: #f87171; }
+.medidor-contrasena.nivel-media { color: #fb923c; }
+.medidor-contrasena.nivel-buena { color: #facc15; }
+.medidor-contrasena.nivel-fuerte { color: #4ade80; }
+
 .perfil-publico-header {
   display: flex;
   align-items: center;
