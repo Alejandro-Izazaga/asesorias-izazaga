@@ -1,7 +1,8 @@
 import { auth, db } from "./firebase-init.js";
 import { googleProvider } from "./firebase-init.js";
 import {
-  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -19,14 +20,16 @@ function mostrarSolo(el) {
 }
 
 document.getElementById("btn-google").addEventListener("click", () => {
-  signInWithPopup(auth, googleProvider).catch(err => {
-    console.error("Error al iniciar sesión:", err);
-    alert("No se pudo iniciar sesión. Intenta de nuevo.");
-  });
+  signInWithRedirect(auth, googleProvider);
 });
 
 document.getElementById("btn-salir").addEventListener("click", () => {
   signOut(auth);
+});
+
+// Captura el resultado al regresar de la página de Google.
+getRedirectResult(auth).catch(err => {
+  console.error("Error al completar el inicio de sesión:", err);
 });
 
 onAuthStateChanged(auth, async (user) => {
