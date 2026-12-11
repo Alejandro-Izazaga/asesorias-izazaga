@@ -1,7 +1,7 @@
 import { auth } from "./firebase-init.js";
 import { db } from "./firebase-init.js";
 import {
-  doc, getDoc, writeBatch, serverTimestamp
+  doc, getDoc, writeBatch, serverTimestamp, runTransaction
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const RE_APODO = /^[a-z0-9_]{3,20}$/;
@@ -30,7 +30,6 @@ input.addEventListener("input", () => {
   estadoEl.textContent = "Verificando disponibilidad…";
   estadoEl.className = "estado-apodo";
 
-  // pequeño debounce para no consultar Firestore en cada tecla
   temporizador = setTimeout(async () => {
     const snap = await getDoc(doc(db, "usernames", handle));
     if (snap.exists()) {
@@ -45,6 +44,26 @@ input.addEventListener("input", () => {
   }, 400);
 });
 
+async function intentarMedallaPrimeros50(uid) {
+  try {
+    await runTransaction(db, async (tx) => {
+      const contadorRef = doc(db, "meta", "contadorRegistro");
+      const contadorSnap = await tx.get(contadorRef);
+      if (!contadorSnap.exists()) return; // el contador aún no se ha creado
+      const total = contadorSnap.data().total;
+      if (total >= 50) return; // ya se acabaron los lugares
+
+      tx.update(contadorRef, { total: total + 1 });
+      tx.set(doc(db, "medallas", uid), {
+        lista: ["primeros50"],
+        actualizado: serverTimestamp()
+      });
+    });
+  } catch (err) {
+    console.warn("No se asignó la medalla de primeros 50:", err);
+  }
+}
+
 btnConfirmar.addEventListener("click", async () => {
   const user = auth.currentUser;
   const handle = input.value;
@@ -58,13 +77,12 @@ btnConfirmar.addEventListener("click", async () => {
     const batch = writeBatch(db);
     const ahora = serverTimestamp();
 
-    // Si usernames/{handle} ya existía (alguien se adelantó), esta operación
-    // es una "update" para las reglas y queda bloqueada: el batch completo falla.
     batch.set(doc(db, "usernames", handle), { uid: user.uid, creado: ahora });
     batch.set(doc(db, "users", user.uid), { apodo: handle, creado: ahora });
 
     await batch.commit();
-    location.reload(); // onAuthStateChanged en auth.js mostrará vista-app
+    await intentarMedallaPrimeros50(user.uid);
+    location.reload();
   } catch (err) {
     console.error("No se pudo registrar el @apodo:", err);
     estadoEl.textContent = "Alguien tomó ese @apodo justo ahora. Elige otro.";
