@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competencias · Asesorías Izazaga</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <header class="top">
+    <a href="../index.html" class="volver">&larr; Asesorías Izazaga</a>
+    <h1>Competencias de Matemáticas</h1>
+  </header>
+
+  <main>
+
+    <!-- Estado: NO autenticado -->
+    <section id="vista-login" class="panel">
+      <p>Inicia sesión para competir, registrar tu @apodo y aparecer en los rankings.</p>
+      <button id="btn-google" class="btn-primario">Entrar con Google</button>
+    </section>
+
+    <!-- Estado: autenticado SIN @apodo registrado -->
+    <section id="vista-registro" class="panel oculto">
+      <h2>Elige tu @apodo</h2>
+      <p class="ayuda">3 a 20 caracteres: minúsculas, números y guion bajo. No podrás cambiarlo después.</p>
+      <div class="campo-apodo">
+        <span>@</span>
+        <input id="input-apodo" type="text" maxlength="20" placeholder="tu_apodo" autocomplete="off">
+      </div>
+      <p id="estado-apodo" class="estado-apodo"></p>
+      <button id="btn-confirmar-apodo" class="btn-primario" disabled>Confirmar @apodo</button>
+    </section>
+
+    <!-- Estado: autenticado CON @apodo -->
+    <section id="vista-app" class="panel oculto">
+      <p>Sesión iniciada como <strong id="apodo-actual"></strong>.</p>
+      <p class="placeholder-etapa">Aquí vivirán el perfil público, las medallas y el motor de matemáticas (etapas 4 y 5).</p>
+      <button id="btn-salir" class="btn-secundario">Cerrar sesión</button>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/firebase-init.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/username.js"></script>
+</body>
+    </html>
