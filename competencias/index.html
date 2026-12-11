@@ -16,16 +16,39 @@
 
   <main>
 
-    <!-- Estado: NO autenticado -->
-    <section id="vista-login" class="panel">
-      <p>Inicia sesión para competir, registrar tu @apodo y aparecer en los rankings.</p>
-      <button id="btn-google" class="btn-primario">Entrar con Google</button>
+    <section id="vista-perfil-publico" class="panel oculto">
+      <div class="perfil-publico-header">
+        <div class="avatar-letra" id="pp-avatar">?</div>
+        <div>
+          <p class="perfil-publico-apodo" id="pp-apodo">@apodo</p>
+          <p class="perfil-publico-sub">Competidor de Asesorías Izazaga</p>
+        </div>
+      </div>
+      <div class="medallas" id="pp-medallas"></div>
+      <p id="pp-estado" class="estado-apodo"></p>
     </section>
 
-    <!-- Estado: autenticado SIN @apodo registrado -->
+    <section id="vista-login" class="panel oculto">
+      <p>Inicia sesión para competir, registrar tu @apodo y aparecer en los rankings.</p>
+      <button id="btn-google" class="btn-primario">Entrar con Google</button>
+
+      <div class="divisor"><span>o con correo y contraseña</span></div>
+
+      <label for="input-email">Correo</label>
+      <input id="input-email" type="email" placeholder="tu@correo.com" autocomplete="email">
+
+      <label for="input-password">Contraseña</label>
+      <input id="input-password" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password">
+
+      <p id="estado-email" class="estado-apodo"></p>
+
+      <button id="btn-email-login" class="btn-secundario">Iniciar sesión</button>
+      <button id="btn-email-signup" class="btn-secundario">Crear cuenta</button>
+    </section>
+
     <section id="vista-registro" class="panel oculto">
       <h2>Elige tu @apodo</h2>
-      <p class="ayuda">3 a 20 caracteres: minúsculas, números y guion bajo. No podrás cambiarlo después.</p>
+      <p class="ayuda">3 a 20 caracteres: minúsculas, ñ y guion bajo. No podrás cambiarlo después.</p>
       <div class="campo-apodo">
         <span>@</span>
         <input id="input-apodo" type="text" maxlength="20" placeholder="tu_apodo" autocomplete="off">
@@ -34,7 +57,6 @@
       <button id="btn-confirmar-apodo" class="btn-primario" disabled>Confirmar @apodo</button>
     </section>
 
-    <!-- Estado: con @apodo pero SIN datos de perfil -->
     <section id="vista-perfil" class="panel oculto">
       <h2>Un par de datos más</h2>
       <p class="ayuda">Esta información es privada: no aparece en tu perfil público, solo se usa con fines estadísticos.</p>
@@ -60,18 +82,70 @@
       <button id="btn-guardar-perfil" class="btn-primario" disabled>Guardar y continuar</button>
     </section>
 
-    <!-- Estado: todo listo -->
     <section id="vista-app" class="panel oculto">
       <p>Sesión iniciada como <strong id="apodo-actual"></strong>.</p>
-      <p class="placeholder-etapa">Aquí vivirán el perfil público, las medallas y el motor de matemáticas (etapas 4 y 5).</p>
+
+      <div class="stats-rapidas">
+        <div><span id="stat-xp">0</span> XP</div>
+        <div><span id="stat-racha">0</span> 🔥 racha</div>
+      </div>
+
+      <button id="btn-empezar-examen" class="btn-primario">Practicar ahora (5 preguntas)</button>
+
+      <div id="panel-examen" class="oculto">
+        <p class="ayuda" id="examen-progreso"></p>
+        <p id="examen-enunciado" class="examen-enunciado"></p>
+        <div id="examen-opciones" class="examen-opciones"></div>
+      </div>
+
+      <div id="panel-resultado" class="oculto panel-resultado">
+        <p id="resultado-texto"></p>
+      </div>
+
+      <h2>Ranking de la semana</h2>
+      <ul id="leaderboard-lista" class="leaderboard-lista"></ul>
+
+      <h2>Mis logros</h2>
+      <div id="logros-lista" class="logros-lista"></div>
+
+      <h2>Reportar participación en un concurso</h2>
+      <p class="ayuda">Cuéntale a Alejandro en qué torneo, olimpiada o concurso participaste. Él lo revisará y lo marcará como verificado.</p>
+      <form id="form-participacion">
+        <label for="input-concurso">Nombre del concurso</label>
+        <input id="input-concurso" type="text" placeholder="Ej. Olimpiada Mexicana de Matemáticas" maxlength="80">
+
+        <label for="input-fecha-concurso">Fecha</label>
+        <input id="input-fecha-concurso" type="date">
+
+        <label for="input-nota-concurso">Nota (opcional)</label>
+        <input id="input-nota-concurso" type="text" placeholder="Algo que quieras agregar" maxlength="200">
+
+        <p id="estado-participacion" class="estado-apodo"></p>
+        <button type="submit" class="btn-secundario">Enviar reporte</button>
+      </form>
+
+      <ul id="lista-participaciones" class="leaderboard-lista lista-participaciones"></ul>
+
+      <label for="input-compartir">Tu perfil público</label>
+      <div class="enlace-copiable">
+        <input id="input-compartir" type="text" readonly>
+        <button id="btn-copiar" class="btn-copiar">Copiar</button>
+      </div>
+
       <button id="btn-salir" class="btn-secundario">Cerrar sesión</button>
     </section>
 
   </main>
 
   <script type="module" src="js/firebase-init.js"></script>
+  <script type="module" src="js/perfil-publico.js"></script>
   <script type="module" src="js/auth.js"></script>
   <script type="module" src="js/username.js"></script>
   <script type="module" src="js/perfil.js"></script>
+  <script type="module" src="js/leaderboard.js"></script>
+  <script type="module" src="js/examen.js"></script>
+  <script type="module" src="js/logros.js"></script>
+  <script type="module" src="js/participaciones.js"></script>
+  <script type="module" src="js/compartir.js"></script>
 </body>
 </html>
