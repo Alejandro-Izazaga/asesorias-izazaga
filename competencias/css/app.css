@@ -26,6 +26,7 @@ body {
 .volver { color: var(--cy); text-decoration: none; }
 
 h1 { font-size: 1.1rem; margin: 0; color: var(--gold); }
+h2 { font-size: 1.05rem; margin: 0 0 0.5rem; color: var(--gold); }
 
 main { max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
 
@@ -71,9 +72,39 @@ main { max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
   outline: none;
 }
 
-.ayuda { font-size: 0.85rem; opacity: 0.75; }
+.ayuda { font-size: 0.85rem; opacity: 0.75; margin-top: 0; }
 .estado-apodo { min-height: 1.2rem; font-size: 0.9rem; }
 .estado-apodo.ok { color: #4ade80; }
 .estado-apodo.error { color: #f87171; }
 
 .placeholder-etapa { opacity: 0.6; font-size: 0.9rem; }
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+input[type="number"], select {
+  width: 100%;
+  background: #0b1329;
+  border: 1px solid #334066;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  color: var(--texto);
+  font-size: 1rem;
+}
+
+.campo-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+.campo-check input {
+  margin-top: 0.2rem;
+  width: auto;
+}
