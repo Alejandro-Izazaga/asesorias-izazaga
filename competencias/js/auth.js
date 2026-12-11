@@ -1,15 +1,18 @@
 import { auth, db } from "./firebase-init.js";
-import { googleProvider } from "./firebase-init.js";
 import {
-  signInWithPopup,
-  signInWithRedirect,
-  getRedirectResult,
+  GoogleAuthProvider,
+  signInWithCredential,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// Pega aquí el "ID de cliente web" que te muestra Firebase en
+// Authentication → Método de acceso → Google → Configuración del SDK web.
+// Es el único valor de este archivo que tienes que copiar tú mismo.
+const ID_CLIENTE_WEB_GOOGLE = "PEGAR_AQUI.apps.googleusercontent.com";
 
 const vistaLogin = document.getElementById("vista-login");
 const vistaRegistro = document.getElementById("vista-registro");
@@ -22,6 +25,7 @@ const inputPassword = document.getElementById("input-password");
 const estadoEmailEl = document.getElementById("estado-email");
 const estadoGoogleEl = document.getElementById("estado-google");
 const medidorEl = document.getElementById("medidor-contrasena");
+const contenedorGoogle = document.getElementById("google-btn-container");
 
 const esVistaPublica = new URLSearchParams(location.search).has("u");
 
@@ -38,8 +42,6 @@ function mensajeError(codigo) {
     "auth/invalid-credential": "Usuario no encontrado o contraseña incorrecta.",
     "auth/email-already-in-use": "Ya existe una cuenta con ese correo. Intenta iniciar sesión.",
     "auth/weak-password": "La contraseña es demasiado débil.",
-    "auth/popup-closed-by-user": "Se cerró la ventana antes de terminar. Intenta de nuevo.",
-    "auth/cancelled-popup-request": "Intenta de nuevo.",
     "auth/network-request-failed": "Hubo un problema de conexión. Revisa tu internet e intenta de nuevo."
   };
   return mensajes[codigo] || `No se pudo completar (${codigo || "error desconocido"}). Intenta de nuevo.`;
@@ -72,29 +74,46 @@ if (inputPassword && medidorEl) {
   });
 }
 
-document.getElementById("btn-google").addEventListener("click", async () => {
+// ── Google, vía Google Identity Services (GIS) en vez de popup/redirect ──
+// Esto evita el problema de las cookies de terceros entre github.io y
+// firebaseapp.com: aquí Google entrega el token directo a esta página.
+async function manejarCredencialGoogle(respuesta) {
   estadoGoogleEl.textContent = "";
   try {
-    await signInWithPopup(auth, googleProvider);
+    const credential = GoogleAuthProvider.credential(respuesta.credential);
+    await signInWithCredential(auth, credential);
   } catch (err) {
-    const esRespaldo = [
-      "auth/popup-blocked",
-      "auth/popup-closed-by-user",
-      "auth/cancelled-popup-request",
-      "auth/operation-not-supported-in-this-environment"
-    ].includes(err.code);
-
-    if (esRespaldo) {
-      try {
-        await signInWithRedirect(auth, googleProvider);
-      } catch (err2) {
-        estadoGoogleEl.textContent = mensajeError(err2.code);
-      }
-    } else {
-      estadoGoogleEl.textContent = mensajeError(err.code);
-    }
+    estadoGoogleEl.textContent = mensajeError(err.code);
+    if (window.mostrarErrorGlobal) window.mostrarErrorGlobal("Google: " + (err.code || err.message));
   }
-});
+}
+
+function inicializarGoogleIdentity(intentos = 0) {
+  if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+    if (intentos > 20) {
+      estadoGoogleEl.textContent = "No se pudo cargar el botón de Google. Revisa tu conexión y recarga la página.";
+      return;
+    }
+    setTimeout(() => inicializarGoogleIdentity(intentos + 1), 300);
+    return;
+  }
+
+  google.accounts.id.initialize({
+    client_id: ID_CLIENTE_WEB_GOOGLE,
+    callback: manejarCredencialGoogle
+  });
+
+  if (contenedorGoogle) {
+    google.accounts.id.renderButton(contenedorGoogle, {
+      theme: "filled_blue",
+      size: "large",
+      width: 280,
+      text: "continue_with"
+    });
+  }
+}
+
+inicializarGoogleIdentity();
 
 document.getElementById("btn-email-login").addEventListener("click", async () => {
   estadoEmailEl.textContent = "";
@@ -126,11 +145,6 @@ document.getElementById("btn-email-signup").addEventListener("click", async () =
 
 document.getElementById("btn-salir").addEventListener("click", () => {
   signOut(auth);
-});
-
-getRedirectResult(auth).catch((err) => {
-  if (estadoGoogleEl) estadoGoogleEl.textContent = mensajeError(err.code);
-  console.error("Error al completar el inicio de sesión con Google:", err);
 });
 
 onAuthStateChanged(auth, async (user) => {
