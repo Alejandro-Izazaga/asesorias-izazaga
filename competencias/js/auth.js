@@ -12,7 +12,7 @@ import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 // Pega aquí el "ID de cliente web" que te muestra Firebase en
 // Authentication → Método de acceso → Google → Configuración del SDK web.
 // Es el único valor de este archivo que tienes que copiar tú mismo.
-const ID_CLIENTE_WEB_GOOGLE = "PEGAR_AQUI.apps.googleusercontent.com";
+const ID_CLIENTE_WEB_GOOGLE = 441667569691-h82ptjefrd73tq1ohu67nmohu2rgmu3m.apps.googleusercontent.com;
 
 const vistaLogin = document.getElementById("vista-login");
 const vistaRegistro = document.getElementById("vista-registro");
