@@ -6,6 +6,7 @@
 <title>Competencias · Asesorías Izazaga</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="css/app.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -30,7 +31,7 @@
 
     <section id="vista-login" class="panel oculto">
       <p>Inicia sesión para competir, registrar tu @apodo y aparecer en los rankings.</p>
-      <button id="btn-google" class="btn-primario">Entrar con Google</button>
+      <div id="google-btn-container"></div>
       <p id="estado-google" class="estado-apodo error"></p>
 
       <div class="divisor"><span>o con correo y contraseña</span></div>
