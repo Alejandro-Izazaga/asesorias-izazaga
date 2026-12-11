@@ -11,8 +11,7 @@ import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 
 // Pega aquí el "ID de cliente web" que te muestra Firebase en
 // Authentication → Método de acceso → Google → Configuración del SDK web.
-// Es el único valor de este archivo que tienes que copiar tú mismo.
-const ID_CLIENTE_WEB_GOOGLE = 441667569691-h82ptjefrd73tq1ohu67nmohu2rgmu3m.apps.googleusercontent.com;
+const ID_CLIENTE_WEB_GOOGLE = "441667569691-h82ptjefrd73tq1ohu67nmohu2rgmu3m.apps.googleusercontent.com";
 
 const vistaLogin = document.getElementById("vista-login");
 const vistaRegistro = document.getElementById("vista-registro");
@@ -74,9 +73,6 @@ if (inputPassword && medidorEl) {
   });
 }
 
-// ── Google, vía Google Identity Services (GIS) en vez de popup/redirect ──
-// Esto evita el problema de las cookies de terceros entre github.io y
-// firebaseapp.com: aquí Google entrega el token directo a esta página.
 async function manejarCredencialGoogle(respuesta) {
   estadoGoogleEl.textContent = "";
   try {
